@@ -1,10 +1,12 @@
 using UnityEngine;
+using static Unity.Burst.Intrinsics.X86.Avx;
+using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// Smooth third-person camera with optional orbit and collision avoidance.
 /// Attach to Camera. Set Target to your ball transform.
 /// </summary>
-public class CameraFollow : MonoBehaviour
+public class CameraFollow : MonoBehaviour ,IObserver
 {
     [Header("Target")]
     public Transform target;
@@ -47,12 +49,26 @@ public class CameraFollow : MonoBehaviour
         currentDistance = defaultDistance;
         currentRotation = Quaternion.Euler(pitch, yaw, 0f);
         if (target == null)
+        {
             Debug.LogWarning("[SmoothFollowCamera] Target is not assigned.");
-    }
+        }
 
+    }
+    private void OnEnable()
+    {
+        Sender.OnParamsEvent += OnObserved;
+    }
+    private void OnDestroy()
+    {
+        Sender.OnParamsEvent -= OnObserved;
+    }
     void LateUpdate()
     {
-        if (target == null) return;
+        if (target == null)
+        {
+            return;
+            
+        }
 
         HandleInput();
         UpdateDistance();
@@ -94,56 +110,67 @@ public class CameraFollow : MonoBehaviour
     {
         if (!allowOrbit) return;
 
-        // Mouse (editor) or touch (mobile)
         float dx = 0f;
         float dy = 0f;
 
 #if UNITY_EDITOR || UNITY_STANDALONE
-        if (Input.GetMouseButton(1)) // right mouse to orbit
+        // PC: Right mouse button to orbit
+        if (Input.GetMouseButton(1))
         {
             dx = Input.GetAxis("Mouse X");
             dy = Input.GetAxis("Mouse Y");
         }
-        // optional scroll wheel zoom
+
+        // Optional scroll wheel zoom
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (Mathf.Abs(scroll) > 0.0001f)
         {
             currentDistance = Mathf.Clamp(currentDistance - scroll * 5f, minDistance, maxDistance);
         }
 #else
-        // mobile: single-finger drag to orbit when touching and dragging
-        if (Input.touchCount == 1)
+    // MOBILE
+
+    // ---- 1-FINGER ORBIT ONLY ON RIGHT HALF OF SCREEN ----
+    if (Input.touchCount == 1)
+    {
+        Touch t = Input.GetTouch(0);
+
+        // Only accept drag if finger is on the RIGHT side of the screen
+        // (e.g. right 50% of the screen)
+        if (t.position.x > Screen.width * 0.5f && t.phase == TouchPhase.Moved)
         {
-            Touch t = Input.GetTouch(0);
-            if (t.phase == TouchPhase.Moved)
-            {
-                dx = t.deltaPosition.x / Screen.dpi; // normalize by DPI a bit
-                dy = t.deltaPosition.y / Screen.dpi;
-            }
+            dx = t.deltaPosition.x / Screen.dpi;
+            dy = t.deltaPosition.y / Screen.dpi;
         }
-        // pinch to zoom
-        if (Input.touchCount == 2)
-        {
-            Touch a = Input.GetTouch(0);
-            Touch b = Input.GetTouch(1);
-            Vector2 prevA = a.position - a.deltaPosition;
-            Vector2 prevB = b.position - b.deltaPosition;
-            float prevDist = Vector2.Distance(prevA, prevB);
-            float curDist = Vector2.Distance(a.position, b.position);
-            float pinch = (prevDist - curDist) * 0.01f; // tuning
-            currentDistance = Mathf.Clamp(currentDistance + pinch, minDistance, maxDistance);
-        }
+    }
+
+    // ---- 2-FINGER PINCH TO ZOOM (anywhere) ----
+    if (Input.touchCount == 2)
+    {
+        Touch a = Input.GetTouch(0);
+        Touch b = Input.GetTouch(1);
+
+        Vector2 prevA = a.position - a.deltaPosition;
+        Vector2 prevB = b.position - b.deltaPosition;
+
+        float prevDist = Vector2.Distance(prevA, prevB);
+        float curDist = Vector2.Distance(a.position, b.position);
+
+        float pinch = (prevDist - curDist) * 0.01f; // tuning
+        currentDistance = Mathf.Clamp(currentDistance + pinch, minDistance, maxDistance);
+    }
 #endif
 
-        // apply orbit deltas
+        // Apply orbit deltas
         if (Mathf.Abs(dx) > 0.0001f || Mathf.Abs(dy) > 0.0001f)
         {
             float signY = invertY ? 1f : -1f;
             yaw += dx * orbitSpeed * Time.deltaTime;
             pitch += (dy * signY) * orbitSpeed * Time.deltaTime;
-            pitch = Mathf.Clamp(pitch, -10f, 80f); // limit pitch
+            pitch = Mathf.Clamp(pitch, -10f, 80f);
         }
     }
+
 
     void UpdateDistance()
     {
@@ -160,5 +187,14 @@ public class CameraFollow : MonoBehaviour
     public void ResetToDefaultDistance()
     {
         currentDistance = defaultDistance;
+    }
+
+    public void OnObserved(params object[] args)
+    {
+        string cmd = args[0].ToString();
+        if (cmd == "BallSpawned")
+        {
+            target = GameObject.FindWithTag("Player").transform;
+        }
     }
 }

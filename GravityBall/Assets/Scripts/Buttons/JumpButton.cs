@@ -4,6 +4,7 @@ public class JumpButton : MonoBehaviour
 {
     public void PressJump()
     {
-        Sender.UpdateString("JumpPressed");
+        Sender.SendParams("JumpPressed");
+        Debug.Log("Pressed");
     }
 }

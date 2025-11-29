@@ -3,27 +3,13 @@ using UnityEngine;
 
 public class Sender : MonoBehaviour
 {
-    public static Sender Instance;
-    public static event Action<string> _stringAction;
-    public static event Action<int> _intAction;
-    private void Awake()
+    public static event Action<object[]> OnParamsEvent;
+
+    // Method with params
+    public static void SendParams(params object[] args)
     {
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(Instance);
-        }
+        OnParamsEvent?.Invoke(args);
     }
-    public static void UpdateString(string msg)
-    {
-        _stringAction?.Invoke(msg);
-    }
-    public static void UpdateInt(int value)
-    {
-        _intAction?.Invoke(value);
-    }
+
+
 }
