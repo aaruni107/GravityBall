@@ -8,7 +8,11 @@ public class BallManager : MonoBehaviour
     private GameObject ball;
     [SerializeField] private GameObject m_spawnedBall;
     [SerializeField] LayerMask m_layer;
-
+    void Awake()
+    {
+        Application.targetFrameRate = 60;
+        Screen.sleepTimeout = SleepTimeout.NeverSleep;
+    }
     private void Start()
     {
         ball = GameObject.FindWithTag("Player");
