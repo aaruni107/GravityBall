@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SkyScene.unity
+    path: Assets/Scenes/Initialize.unity
+    guid: 03f12c2608174df40bde0c593c41a5a6
+  - enabled: 1
+    path: Assets/Scenes/Level_1.unity
     guid: 94844ccf88d707249af42dc1ce44f926
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: b5ba1f34ad94c9b45a6862bbb547172b
+  - enabled: 1
+    path: Assets/Scenes/GameUI.unity
+    guid: b6d3fbf2b119f0143b82f10299050897
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -3,19 +3,20 @@
 [RequireComponent(typeof(Rigidbody))]
 public class BallTiltController : MonoBehaviour, IObserver
 {
-    [SerializeField] private FixedJoystick m_joystick;
+     private FixedJoystick m_joystick;
     private Rigidbody rb;
     [SerializeField] private float m_speed;
     bool m_respawned = true;
     bool m_jumped = true;
     [SerializeField] private float m_maxVelocity = 6f;
-    [SerializeField] private Transform cam;
+    private Transform cam;
     private void OnEnable()
     {
         if (cam == null)
         {
             cam = Camera.main.transform;
         }
+        cam.gameObject.GetComponent<CameraFollow>().SetTarget(transform);
         m_respawned = true;
         Sender.OnParamsEvent += OnObserved;
     }

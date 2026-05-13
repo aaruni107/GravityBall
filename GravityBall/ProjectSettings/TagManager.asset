@@ -6,6 +6,9 @@ TagManager:
   tags:
   - Obstacle
   - Ground
+  - Bomb
+  - Boat
+  - Coin
   layers:
   - Default
   - TransparentFX

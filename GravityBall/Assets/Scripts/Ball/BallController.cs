@@ -1,13 +1,15 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using System.Collections;
+using UnityEngine;
 
-public class BallManager : MonoBehaviour
+public class BallController : MonoBehaviour, IObserver
 {
     private Coroutine autoSaveRoutine;
     private Vector3 savedPos;
     private GameObject ball;
-    [SerializeField] private GameObject m_spawnedBall;
+    private GameObject m_spawnedBall;
+    [SerializeField] private GameObject m_bombParticle;
     [SerializeField] LayerMask m_layer;
+    public int m_repawnCount = 3;
     void Awake()
     {
         Application.targetFrameRate = 60;
@@ -15,10 +17,19 @@ public class BallManager : MonoBehaviour
     }
     private void Start()
     {
-        ball = GameObject.FindWithTag("Player");
+        Sender.OnParamsEvent += OnObserved;
+        m_spawnedBall = Resources.Load<GameObject>($"Balls/{SaveSystem.CurrentSave.SavedBall}");
+
+        ball = Instantiate(m_spawnedBall,transform.position,Quaternion.identity);
+        ball.transform.SetParent(transform,false);
         savedPos = ball.transform.localPosition;
         // Start autosave once
-        autoSaveRoutine = StartCoroutine(BallAutoSave());
+        if (ball != null)
+            autoSaveRoutine = StartCoroutine(BallAutoSave());
+    }
+    private void OnDestroy()
+    {
+        Sender.OnParamsEvent -= OnObserved;
     }
     private void Update()
     {
@@ -41,10 +52,10 @@ public class BallManager : MonoBehaviour
             }
 
         }
-      
+
 
         // If ball is deactivated & no spawn routine running
-        if (ball == null && autoSaveRoutine != null)
+        if (ball == null && autoSaveRoutine != null && m_repawnCount != 0)
         {
             StopCoroutine(autoSaveRoutine);
             autoSaveRoutine = null;
@@ -56,19 +67,28 @@ public class BallManager : MonoBehaviour
     // ----------------- AUTO SAVE -----------------
     private IEnumerator BallAutoSave()
     {
-        while (true)
+        if (ball != null)
         {
-            yield return new WaitForSeconds(5f);
-
-            if (ball != null)
+            while (true)
             {
-
-
-                if (Physics.Raycast(ball.transform.position, Vector3.down, 1f, m_layer))
+                yield return new WaitForSeconds(5f);
+                RaycastHit hit;
+                if (Physics.Raycast(ball.transform.position, Vector3.down, out hit, 1.2f))
                 {
+                    if (ball != null)
+                    {
 
-                    savedPos = ball.transform.localPosition;
-                    Debug.Log("Saved Position: " + savedPos);
+
+                        if (Physics.Raycast(ball.transform.position, Vector3.down, 1f, m_layer))
+                        {
+                            if (hit.collider.gameObject.tag == "Ground")
+                            {
+                                savedPos = ball.transform.localPosition;
+                                Debug.Log("Saved Position: " + savedPos);
+                            }
+
+                        }
+                    }
                 }
             }
         }
@@ -89,5 +109,24 @@ public class BallManager : MonoBehaviour
 
         // restart autosave after spawn
         autoSaveRoutine = StartCoroutine(BallAutoSave());
+    }
+
+    public void OnObserved(params object[] args)
+    {
+        string cmd = args[0].ToString();
+        if (cmd == "RespawnBall")
+        {
+            string type = args[1].ToString();
+            if (type == "Bomb")
+            {
+                GameObject spawedParticle = Instantiate(m_bombParticle, ball.transform.position, Quaternion.identity);
+                Destroy(spawedParticle, 2f);
+            }
+            if (type == "FakePlatform")
+            {
+                GameObject spawedParticle = Instantiate(m_bombParticle, ball.transform.position, Quaternion.identity);
+                Destroy(spawedParticle, 2f);
+            }
+        }
     }
 }
