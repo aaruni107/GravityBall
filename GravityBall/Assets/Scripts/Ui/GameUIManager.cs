@@ -1,4 +1,5 @@
 using TMPro;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -57,11 +58,24 @@ public class GameUIManager : MonoBehaviour, IObserver
         UIManager.Instance.Clear();
         PersistentSceneLoader.Instance.LoadLevelWithUI(m_Scenename, "GameUI");
     }
+    public void MainMenu()
+    {
+        Time.timeScale = 1;
+        PersistentSceneLoader.Instance.SwitchScene("MainMenu");
+    }
     public void Settings()
     {
         UIManager.Instance.Push(m_SettingsPanel);
     }
-
+    public void Exit()
+    {
+#if UNITY_EDITOR
+        EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+       
+    }
     // Update is called once per frame
     void OnDestroy()
     {

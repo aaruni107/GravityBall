@@ -63,20 +63,12 @@ public class PersistentSceneLoader : MonoBehaviour
     }
 
     // SWITCH SCENES
-    public void SwitchScene(
-        string newScene,
-        params string[] unloadScenes
-    )
+    public void SwitchScene(string newScene)
     {
-        LoadSingleScene(newScene);
-
-        foreach (string scene in unloadScenes)
-        {
-            if (SceneManager.GetSceneByName(scene).isLoaded)
-            {
-                SceneManager.UnloadSceneAsync(scene);
-            }
-        }
+        LoadingScreen.Instance.LoadScene(
+            newScene,
+            LoadSceneMode.Single
+        );
     }
 
     // RELOAD CURRENT
