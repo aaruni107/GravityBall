@@ -115,4 +115,8 @@ public class PersistentSceneLoader : MonoBehaviour
 
         Debug.Log("Active Scene Set: " + sceneName);
     }
+    public string GetCurrentActiveScene()
+    {
+        return SceneManager.GetActiveScene().name;
+    }
 }

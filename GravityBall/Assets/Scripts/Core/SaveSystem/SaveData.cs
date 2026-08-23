@@ -82,4 +82,17 @@ public class SaveData
             SaveSystem.Save();
         }
     }
+
+    [SerializeField]
+    private int maxLevel = 2;
+
+    public int MaxLevel
+    {
+        get => maxLevel;
+        set
+        {
+            maxLevel = value;
+            SaveSystem.Save();
+        }
+    }
 }
