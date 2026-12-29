@@ -27,7 +27,6 @@ public class ObstacleCreator : MonoBehaviour, IObserver
         if (cmd == "RespawnBall")
         {
             CleanupFakeAndBomb();
-            RemovePlatformSpawners();
         }
     }
 
@@ -76,6 +75,8 @@ public class ObstacleCreator : MonoBehaviour, IObserver
         Destroy(m_FakePlatform[SecondNum].GetComponent<FakePlatform>());
     }
 
+    // Spawners stay on their platform between respawns so each remembers the pedestal it made.
+    // While a platform is fake its collider is off, so its spawner can't trigger.
     private void AddPlatformSpawners()
     {
         for (int i = 0; i < m_FakePlatform.Length; i++)
@@ -90,23 +91,6 @@ public class ObstacleCreator : MonoBehaviour, IObserver
                 !m_FakePlatform[i].TryGetComponent<PlatformSpawner>(out _))
             {
                 m_FakePlatform[i].AddComponent<PlatformSpawner>();
-            }
-        }
-    }
-
-    private void RemovePlatformSpawners()
-    {
-        for (int i = 0; i < m_FakePlatform.Length; i++)
-        {
-            if (i == MiddleIndex)
-                continue;
-
-            if (i == FirstNum || i == SecondNum)
-                continue;
-
-            if (m_FakePlatform[i].TryGetComponent<PlatformSpawner>(out var spawner))
-            {
-                Destroy(spawner);
             }
         }
     }

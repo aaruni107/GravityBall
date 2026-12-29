@@ -2,17 +2,18 @@ using UnityEngine;
 
 public class PlatformSpawner : MonoBehaviour
 {
-    private GameObject m_platform;
+    private GameObject m_spawnedPlatform;
     private Vector3 m_spawnPos;
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Player")
+        // Only one pedestal per platform
+        if (collision.gameObject.tag == "Player" && m_spawnedPlatform == null)
         {
             m_spawnPos  =  new Vector3(transform.position.x + 7f, transform.position.y, transform.position.z);
-            m_platform = Resources.Load<GameObject>("Platform/Pedestal");
-            if (m_platform != null) 
+            GameObject platform = Resources.Load<GameObject>("Platform/Pedestal");
+            if (platform != null)
             {
-                Instantiate(m_platform, m_spawnPos, Quaternion.identity);
+                m_spawnedPlatform = Instantiate(platform, m_spawnPos, Quaternion.identity);
             }
         }
     }

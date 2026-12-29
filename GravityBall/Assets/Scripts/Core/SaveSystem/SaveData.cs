@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
@@ -51,13 +52,17 @@ public class SaveData
         }
     }
 
+    // The only ball unlocked from the start
+    public const string DefaultBall = "WoodenBall";
+
     // SAVED BALL
     [SerializeField]
-    private string savedBall = "WoodenBall";
+    private string savedBall = DefaultBall;
 
     public string SavedBall
     {
-        get => savedBall;
+        // Older saves may point at a ball that is now locked
+        get => IsBallUnlocked(savedBall) ? savedBall : DefaultBall;
 
         set
         {
@@ -65,6 +70,29 @@ public class SaveData
 
             SaveSystem.Save();
         }
+    }
+
+    // UNLOCKED BALLS
+    [SerializeField]
+    private List<string> unlockedBalls = new List<string>();
+
+    public bool IsBallUnlocked(string ballName)
+    {
+        return ballName == DefaultBall || unlockedBalls.Contains(ballName);
+    }
+
+    // Pays for the ball, unlocks it and starts using it
+    public bool TryBuyBall(string ballName, int price)
+    {
+        if (IsBallUnlocked(ballName) || coins < price)
+            return false;
+
+        coins -= price;
+        unlockedBalls.Add(ballName);
+        savedBall = ballName;
+
+        SaveSystem.Save();
+        return true;
     }
 
     // EXAMPLE FUTURE VARIABLE

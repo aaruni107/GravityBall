@@ -20,9 +20,8 @@ public class BallController : MonoBehaviour, IObserver
         Sender.OnParamsEvent += OnObserved;
         m_spawnedBall = Resources.Load<GameObject>($"Balls/{SaveSystem.CurrentSave.SavedBall}");
 
-        ball = Instantiate(m_spawnedBall,transform.position,Quaternion.identity);
-        ball.transform.SetParent(transform,false);
-        savedPos = ball.transform.localPosition;
+        savedPos = transform.position;
+        ball = CreateBall(savedPos);
         // Start autosave once
         if (ball != null)
             autoSaveRoutine = StartCoroutine(BallAutoSave());
@@ -72,6 +71,11 @@ public class BallController : MonoBehaviour, IObserver
             while (true)
             {
                 yield return new WaitForSeconds(5f);
+
+                // Ball was destroyed while waiting (e.g. last life lost)
+                if (ball == null)
+                    yield break;
+
                 RaycastHit hit;
                 if (Physics.Raycast(ball.transform.position, Vector3.down, out hit, 1.2f))
                 {
@@ -79,7 +83,7 @@ public class BallController : MonoBehaviour, IObserver
                     {
 
 
-                        if (Physics.Raycast(ball.transform.position, Vector3.down, 1f, m_layer))
+                        if (Physics.Raycast(ball.transform.position, Vector3.down, 1.2f, m_layer))
                         {
                             if (hit.collider.gameObject.tag == "Ground")
                             {
@@ -95,15 +99,20 @@ public class BallController : MonoBehaviour, IObserver
     }
 
     // ----------------- SPAWN -----------------
+    // Created directly in place: moving a ball right after creating it is ignored
+    // when its Rigidbody uses interpolation (Spike Ball)
+    private GameObject CreateBall(Vector3 localPosition)
+    {
+        return Instantiate(m_spawnedBall, transform.TransformPoint(localPosition), transform.rotation, transform);
+    }
+
     private IEnumerator BallSpawn()
     {
         Debug.Log("Ball is inactive → Respawning in 3 sec");
 
         yield return new WaitForSeconds(3f);
 
-        ball = Instantiate(m_spawnedBall);
-        ball.transform.SetParent(transform);
-        ball.transform.localPosition = savedPos;
+        ball = CreateBall(savedPos);
         Sender.SendParams("BallSpawned");
         Debug.Log("Spawned Position: " + savedPos);
 

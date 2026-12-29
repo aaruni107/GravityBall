@@ -28,13 +28,13 @@ public class GameManager : MonoBehaviour
             if (m_healthBar == 0)
             {
                 Sender.SendParams("GameEnd");
-                GameManager.instance.m_coin = 0;
-                SaveSystem.CurrentSave.Coins += m_coin;
+                m_coin = 0;
             }
         }
     }
+    // Called once per coin picked up; coins are banked immediately, win or lose
     public void UpdateSaveCoin()
     {
-        SaveSystem.CurrentSave.Coins = m_coin;
+        SaveSystem.CurrentSave.Coins += 1;
     }
 }

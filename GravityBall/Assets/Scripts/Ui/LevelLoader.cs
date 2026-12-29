@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+// The level buttons are built in the MainMenu scene by Tools > Rebuild Level Menu
 public class LevelLoader : MonoBehaviour
 {
     [SerializeField] private GameObject[] m_allLevelBtn;
@@ -13,6 +14,7 @@ public class LevelLoader : MonoBehaviour
     {
         m_level = SaveSystem.CurrentSave.Level;
         SetLevelLockState();
+        ScrollToCurrentLevel();
     }
 
     private void SetLevelLockState()
@@ -39,6 +41,27 @@ public class LevelLoader : MonoBehaviour
                 m_lockImages[i].SetActive(!unlocked);
             }
         }
+    }
+
+    // Opens the list at the newest unlocked level instead of always at the top
+    private void ScrollToCurrentLevel()
+    {
+        ScrollRect scroll = GetComponentInChildren<ScrollRect>();
+        if (scroll == null || m_allLevelBtn.Length == 0)
+            return;
+
+        Canvas.ForceUpdateCanvases();
+
+        int current = Mathf.Clamp(m_level, 1, m_allLevelBtn.Length) - 1;
+        RectTransform button = (RectTransform)m_allLevelBtn[current].transform;
+
+        float viewHeight = scroll.viewport.rect.height;
+        float hiddenHeight = scroll.content.rect.height - viewHeight;
+        if (hiddenHeight <= 0f)
+            return;
+
+        float buttonDepth = -button.anchoredPosition.y;
+        scroll.verticalNormalizedPosition = 1f - Mathf.Clamp01((buttonDepth - viewHeight * 0.5f) / hiddenHeight);
     }
 
     public void LoadLevel(int level)
