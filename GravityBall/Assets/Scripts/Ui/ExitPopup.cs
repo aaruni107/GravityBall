@@ -47,8 +47,29 @@ public class ExitPopup : MonoBehaviour
     {
 #if UNITY_EDITOR
         EditorApplication.isPlaying = false;
+#elif UNITY_ANDROID
+        QuitAndroid();
 #else
         Application.Quit();
 #endif
     }
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+    // Application.Quit can freeze while Unity shuts down, and then the game
+    // won't open again. Progress is saved as it changes, so it is safe to leave
+    // the screen and end the app at once.
+    private static void QuitAndroid()
+    {
+        using (AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+        using (AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+        {
+            activity.Call("finishAndRemoveTask");
+        }
+
+        using (AndroidJavaClass process = new AndroidJavaClass("android.os.Process"))
+        {
+            process.CallStatic("killProcess", process.CallStatic<int>("myPid"));
+        }
+    }
+#endif
 }
