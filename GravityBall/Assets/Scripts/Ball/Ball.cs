@@ -2,11 +2,15 @@ using UnityEngine;
 using System.Collections;
 public class Ball : MonoBehaviour
 {
+    // Slower landings, like rolling over a bump, are silent
+    private const float QuietLanding = 2.5f;
+    private const float LoudLanding = 12f;
 
     private BallController m_ballController; 
     private void Start()
     {
         m_ballController = GetComponentInParent<BallController>();
+        GameAudio.FollowBall(GetComponent<Rigidbody>());
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -38,7 +42,10 @@ public class Ball : MonoBehaviour
 
             }
         }
-       
+        else if (Mathf.Abs(collision.relativeVelocity.y) > QuietLanding)
+        {
+            Sender.SendParams("BallLanded", Mathf.Clamp01(Mathf.Abs(collision.relativeVelocity.y) / LoudLanding));
+        }
     }
     private void OnTriggerEnter(Collider other)
     {
@@ -47,6 +54,7 @@ public class Ball : MonoBehaviour
             GameManager.instance.m_coin += 1;
             GameManager.instance.UpdateSaveCoin();
             GameUIManager.instance.SetCoinText();
+            Sender.SendParams("CoinPicked");
             Destroy(other.gameObject);
         }
     }

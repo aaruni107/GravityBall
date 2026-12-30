@@ -156,8 +156,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 667.6738, y: -546.1301}
-  m_SizeDelta: {x: 603.1633, y: 65}
+  m_AnchoredPosition: {x: 666.0597, y: -542.3665}
+  m_SizeDelta: {x: 500.096, y: 111.637}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &14056609
 MonoBehaviour:
@@ -415,10 +415,10 @@ RectTransform:
   - {fileID: 14056608}
   m_Father: {fileID: 5153747536066445524}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 24.380302, y: -23.9521}
-  m_SizeDelta: {x: 1335.3477, y: 632.2603}
+  m_AnchorMin: {x: 0.19181597, y: 0.16600001}
+  m_AnchorMax: {x: 0.83526087, y: 0.76500005}
+  m_AnchoredPosition: {x: -1.9728394, y: -0.0000038146973}
+  m_SizeDelta: {x: -3.9456787, y: -0.0000076293945}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &53849455
 MonoBehaviour:
@@ -438,11 +438,11 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 50
+  m_Spacing: 10
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
@@ -1226,8 +1226,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 667.6738, y: -316.13016}
-  m_SizeDelta: {x: 603.1633, y: 65}
+  m_AnchoredPosition: {x: 666.0597, y: -299.09253}
+  m_SizeDelta: {x: 500.096, y: 111.637}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &508156665
 MonoBehaviour:
@@ -1336,7 +1336,7 @@ GameObject:
   - component: {fileID: 513374929}
   - component: {fileID: 513374928}
   m_Layer: 5
-  m_Name: Pause
+  m_Name: NextLevel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1406,7 +1406,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 513374929}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2095613299}
+        m_TargetAssemblyTypeName: GameUIManager, Assembly-CSharp
+        m_MethodName: NextLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &513374929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1926,8 +1938,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 667.6738, y: -373.63016}
-  m_SizeDelta: {x: 603.1633, y: 65}
+  m_AnchoredPosition: {x: 261.59134, y: -329.17957}
+  m_SizeDelta: {x: 523.1827, y: 206.11972}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &674687483
 MonoBehaviour:
@@ -2409,8 +2421,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 667.6738, y: -86.13016}
-  m_SizeDelta: {x: 603.1633, y: 65}
+  m_AnchoredPosition: {x: 666.0597, y: -55.818512}
+  m_SizeDelta: {x: 500.096, y: 111.637}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &879658998
 MonoBehaviour:
@@ -2750,8 +2762,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 667.6738, y: -258.63016}
-  m_SizeDelta: {x: 603.1633, y: 65}
+  m_AnchoredPosition: {x: 261.59134, y: -103.05986}
+  m_SizeDelta: {x: 523.1827, y: 206.11972}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1203802443
 MonoBehaviour:
@@ -3146,8 +3158,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 667.6738, y: -431.13016}
-  m_SizeDelta: {x: 603.1633, y: 65}
+  m_AnchoredPosition: {x: 666.0597, y: -420.72952}
+  m_SizeDelta: {x: 500.096, y: 111.637}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1439969814
 MonoBehaviour:
@@ -3624,10 +3636,10 @@ RectTransform:
   - {fileID: 674687482}
   m_Father: {fileID: 105376664}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 24.380302, y: -23.9521}
-  m_SizeDelta: {x: 1335.3477, y: 632.2603}
+  m_AnchorMin: {x: 0.39562887, y: 0.24700001}
+  m_AnchorMax: {x: 0.64662886, y: 0.68700004}
+  m_AnchoredPosition: {x: 1, y: 3.5809937}
+  m_SizeDelta: {x: 2, y: -7.1620026}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1569778319
 MonoBehaviour:
@@ -3647,11 +3659,11 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 50
+  m_Spacing: 20
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
@@ -3853,8 +3865,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 667.6738, y: -201.13016}
-  m_SizeDelta: {x: 603.1633, y: 65}
+  m_AnchoredPosition: {x: 666.0597, y: -177.4555}
+  m_SizeDelta: {x: 500.096, y: 111.637}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1693081814
 MonoBehaviour:
@@ -4574,6 +4586,7 @@ GameObject:
   - component: {fileID: 2095613298}
   - component: {fileID: 2095613297}
   - component: {fileID: 2095613299}
+  - component: {fileID: 2095613300}
   m_Layer: 5
   m_Name: UserInput
   m_TagString: Untagged
@@ -4653,11 +4666,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUIManager
   m_endUiPanel: {fileID: 105376661}
+  m_nextLevelButton: {fileID: 513374926}
   m_PauseUIPanel: {fileID: 7351227573095287262}
   m_SettingsPanel: {fileID: 1686401154}
   m_coinsVal: {fileID: 397857183}
   m_sensySlider: {fileID: 4764147852947088454}
   m_zoomSlider: {fileID: 40086089}
+--- !u!114 &2095613300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095613295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6d9c4d972454721962f570e2a831ad8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraDragArea
 --- !u!114 &2250734994870830229
 MonoBehaviour:
   m_ObjectHideFlags: 0

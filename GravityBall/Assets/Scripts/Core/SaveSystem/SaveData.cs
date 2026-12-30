@@ -52,6 +52,37 @@ public class SaveData
         }
     }
 
+    // VOLUME
+    [SerializeField]
+    private float musicVolume = 0.6f;
+
+    public float MusicVolume
+    {
+        get => musicVolume;
+
+        set
+        {
+            musicVolume = value;
+
+            SaveSystem.Save();
+        }
+    }
+
+    [SerializeField]
+    private float soundVolume = 1f;
+
+    public float SoundVolume
+    {
+        get => soundVolume;
+
+        set
+        {
+            soundVolume = value;
+
+            SaveSystem.Save();
+        }
+    }
+
     // The only ball unlocked from the start
     public const string DefaultBall = "WoodenBall";
 
@@ -93,6 +124,61 @@ public class SaveData
 
         SaveSystem.Save();
         return true;
+    }
+
+    // ADS WATCHED TODAY
+    public const int CoinsPerAd = 5;
+    public const int DailyAdGoal = 5;
+    // Total for reaching the goal; the last ad of the day makes up the difference
+    public const int DailyAdCoins = 40;
+
+    [SerializeField]
+    private int adsWatched = 0;
+
+    [SerializeField]
+    private string lastAdDay = "";
+
+    private static string Today => System.DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+
+    public int AdsWatchedToday => lastAdDay == Today ? adsWatched : 0;
+
+    public int NextAdReward => AdReward(AdsWatchedToday);
+
+    // Coins for one ad of the day; the first ad is number 0
+    public static int AdReward(int number)
+    {
+        return number == DailyAdGoal - 1
+            ? DailyAdCoins - CoinsPerAd * (DailyAdGoal - 1)
+            : CoinsPerAd;
+    }
+
+    // Pays for one watched ad and returns the coins given
+    public int RewardForAd()
+    {
+        int reward = NextAdReward;
+
+        adsWatched = AdsWatchedToday + 1;
+        lastAdDay = Today;
+        coins += reward;
+
+        SaveSystem.Save();
+        return reward;
+    }
+
+    // AD CHOICE (only asked in Europe)
+    [SerializeField]
+    private AdChoice adChoice = AdChoice.NotAsked;
+
+    public AdChoice AdChoice
+    {
+        get => adChoice;
+
+        set
+        {
+            adChoice = value;
+
+            SaveSystem.Save();
+        }
     }
 
     // EXAMPLE FUTURE VARIABLE

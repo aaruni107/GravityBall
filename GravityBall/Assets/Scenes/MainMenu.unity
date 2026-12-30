@@ -137,7 +137,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8680581
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1241,7 +1241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallSelector
   m_ballName: AtomBall
-  m_price: 15
+  m_price: 20
   m_lock: {fileID: 62067749}
   m_priceText: {fileID: 1958743727}
   m_inUseText: {fileID: 1147316873}
@@ -1684,7 +1684,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 80 coins
+  m_text: 60 coins
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1819,7 +1819,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallSelector
   m_ballName: SpikeBall
-  m_price: 80
+  m_price: 60
   m_lock: {fileID: 1551819598}
   m_priceText: {fileID: 228258566}
   m_inUseText: {fileID: 1369376112}
@@ -4554,7 +4554,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 35 coins
+  m_text: 40 coins
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4689,7 +4689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallSelector
   m_ballName: BombBall
-  m_price: 35
+  m_price: 40
   m_lock: {fileID: 1959851396}
   m_priceText: {fileID: 543297048}
   m_inUseText: {fileID: 1461511124}
@@ -5798,7 +5798,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 55 coins
+  m_text: 50 coins
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6826,7 +6826,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BallSelector
   m_ballName: EyeBall
-  m_price: 55
+  m_price: 50
   m_lock: {fileID: 1012770562}
   m_priceText: {fileID: 792401489}
   m_inUseText: {fileID: 1969473844}
@@ -7262,6 +7262,7 @@ RectTransform:
   m_Children:
   - {fileID: 885639307}
   - {fileID: 1518550892}
+  - {fileID: 993712752}
   m_Father: {fileID: 1613739789}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -7595,6 +7596,108 @@ GameObject:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3546829116409605962, guid: 4fbdb87881a095d41bbf090d92339117, type: 3}
   m_PrefabInstance: {fileID: 966850234}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &993712751
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 956375586}
+    m_Modifications:
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 920
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 230
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -910
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -140
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2108803087836658272, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+      propertyPath: m_Name
+      value: AdTimeline
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+--- !u!224 &993712752 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1719587813674520208, guid: 28ec42d38a19fa74494e32d8b9819a1a, type: 3}
+  m_PrefabInstance: {fileID: 993712751}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &995903320
 GameObject:
@@ -12757,7 +12860,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 15 coins
+  m_text: 20 coins
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

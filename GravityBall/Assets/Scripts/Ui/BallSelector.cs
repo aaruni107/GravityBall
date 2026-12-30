@@ -37,6 +37,7 @@ public class BallSelector : MonoBehaviour, IObserver
 
         if (save.Coins < m_price)
         {
+            Sender.SendParams("TooFewCoins");
             StopAllCoroutines();
             StartCoroutine(ShowCoinsNeeded(m_price - save.Coins));
             return;
@@ -53,6 +54,7 @@ public class BallSelector : MonoBehaviour, IObserver
 
         if (save.TryBuyBall(m_ballName, m_price))
         {
+            Sender.SendParams("BallBought");
             Sender.SendParams("CoinsChanged");
             Sender.SendParams("BallsChanged");
         }

@@ -30,6 +30,7 @@ public class Jump : MonoBehaviour, IObserver
             {
                 m_rb.AddForce(Vector3.up * m_jumpMultiplier, ForceMode.Impulse);
                 m_canJump=false;
+                Sender.SendParams("Jumped");
                 Debug.Log("Jumped");
             }
             

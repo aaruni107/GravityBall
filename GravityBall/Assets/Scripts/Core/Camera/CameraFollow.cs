@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
 
 /// <summary>
 /// Smooth third-person camera with:
@@ -31,10 +30,13 @@ public class CameraFollow : MonoBehaviour, IObserver
 
     [Header("Controls")]
     public bool allowOrbit = true;
-    public float orbitSpeed = 120f;
+    // Degrees turned by a drag across the whole screen, at the lowest and
+    // highest sensitivity setting
+    public float slowestTurn = 60f;
+    public float fastestTurn = 360f;
 
-    [Range(0.1f, 5f)]
-    public float sensitivity = 1f;
+    [Range(0f, 1f)]
+    public float sensitivity = 0.5f;
 
     public bool invertY = false;
 
@@ -87,7 +89,6 @@ public class CameraFollow : MonoBehaviour, IObserver
     {
         if (target == null) return;
 
-        HandleInput();
         HandleSliderZoom();
 
         Quaternion desiredRotation =
@@ -159,63 +160,18 @@ public class CameraFollow : MonoBehaviour, IObserver
         );
     }
 
-    void HandleInput()
+    // Drag in pixels, sent by CameraDragArea
+    void Orbit(Vector2 drag)
     {
         if (!allowOrbit) return;
 
-        float dx = 0f;
-        float dy = 0f;
+        float degreesPerPixel =
+            Mathf.Lerp(slowestTurn, fastestTurn, sensitivity) / Screen.width;
+        float signY = invertY ? 1f : -1f;
 
-#if UNITY_EDITOR || UNITY_STANDALONE
-
-        if (Input.GetMouseButton(1))
-        {
-            dx = Input.GetAxis("Mouse X");
-            dy = Input.GetAxis("Mouse Y");
-        }
-
-#else
-
-        // MULTITOUCH SUPPORT
-        for (int i = 0; i < Input.touchCount; i++)
-        {
-            Touch t = Input.GetTouch(i);
-
-            // Ignore UI touches
-            if (EventSystem.current != null &&
-                EventSystem.current.IsPointerOverGameObject(t.fingerId))
-                continue;
-
-            // Orbit only on right side
-            if (t.position.x > Screen.width * 0.5f)
-            {
-                if (t.phase == TouchPhase.Moved)
-                {
-                    dx = t.deltaPosition.x / Screen.dpi;
-                    dy = t.deltaPosition.y / Screen.dpi;
-
-                    break;
-                }
-            }
-        }
-
-#endif
-
-        if (Mathf.Abs(dx) > 0.0001f ||
-            Mathf.Abs(dy) > 0.0001f)
-        {
-            float signY = invertY ? 1f : -1f;
-
-            yaw += dx * orbitSpeed * sensitivity;
-
-            pitch +=
-                dy *
-                signY *
-                orbitSpeed *
-                sensitivity;
-
-            pitch = Mathf.Clamp(pitch, -10f, 80f);
-        }
+        yaw += drag.x * degreesPerPixel;
+        pitch = Mathf.Clamp(
+            pitch + drag.y * signY * degreesPerPixel, -10f, 80f);
     }
 
     void HandleSliderZoom()
@@ -254,6 +210,10 @@ public class CameraFollow : MonoBehaviour, IObserver
         {
             sensitivity = (float)args[1];
             Debug.Log("Sensy: " + sensitivity);
+        }
+        if (cmd == "CameraDrag")
+        {
+            Orbit((Vector2)args[1]);
         }
         if (cmd == "ZoomSlider")
         {
