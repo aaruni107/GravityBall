@@ -12,6 +12,9 @@ public class MainMenuUIManager : MonoBehaviour, IObserver
     {
         Sender.OnParamsEvent += OnObserved;
         SetCoinText();
+
+        // Show the saved setting without saving it again
+        m_SensySlider.SetValueWithoutNotify(SaveSystem.CurrentSave.CameraSensy);
     }
     private void OnDestroy()
     {
