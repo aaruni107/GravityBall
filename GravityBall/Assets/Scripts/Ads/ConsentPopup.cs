@@ -18,6 +18,7 @@ public class ConsentPopup : MonoBehaviour
     private static ConsentPopup Prefab => Resources.Load<ConsentPopup>("ConsentPopup");
 
     public static bool TestInEditor => Prefab.m_testInEditor;
+    public static string PrivacyPolicyUrl => Prefab.m_privacyPolicyUrl.Trim();
 
     public static void Show()
     {
@@ -33,8 +34,8 @@ public class ConsentPopup : MonoBehaviour
         GameAudio.AddClicks(gameObject);
         m_acceptButton.onClick.AddListener(() => Choose(AdChoice.Accepted));
         m_declineButton.onClick.AddListener(() => Choose(AdChoice.Declined));
-        m_privacyPolicyButton.onClick.AddListener(() => Application.OpenURL(m_privacyPolicyUrl.Trim()));
-        m_privacyPolicyButton.gameObject.SetActive(m_privacyPolicyUrl.Trim() != "");
+        m_privacyPolicyButton.onClick.AddListener(() => Application.OpenURL(PrivacyPolicyUrl));
+        m_privacyPolicyButton.gameObject.SetActive(PrivacyPolicyUrl != "");
     }
 
     private void Choose(AdChoice choice)

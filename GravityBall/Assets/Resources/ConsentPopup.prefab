@@ -116,7 +116,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConsentPopup
   m_testInEditor: 0
-  m_privacyPolicyUrl: 
+  m_privacyPolicyUrl: https://aaruni107.github.io/GravityBall/privacy-policy.html
   m_acceptButton: {fileID: 5816154973590081323}
   m_declineButton: {fileID: 671167149555963571}
   m_privacyPolicyButton: {fileID: 7522131453494478542}
