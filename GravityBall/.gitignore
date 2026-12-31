@@ -97,3 +97,7 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Holds a password: never upload
+/Assets/passkeyBallBalancer.txt
+/Assets/passkeyBallBalancer.txt.meta
