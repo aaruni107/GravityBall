@@ -165,22 +165,6 @@ public class SaveData
         return reward;
     }
 
-    // AD CHOICE (only asked in Europe)
-    [SerializeField]
-    private AdChoice adChoice = AdChoice.NotAsked;
-
-    public AdChoice AdChoice
-    {
-        get => adChoice;
-
-        set
-        {
-            adChoice = value;
-
-            SaveSystem.Save();
-        }
-    }
-
     // EXAMPLE FUTURE VARIABLE
     [SerializeField]
     private bool vibration = true;

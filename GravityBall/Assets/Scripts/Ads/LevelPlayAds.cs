@@ -4,9 +4,8 @@ using System.Collections;
 using System.Threading;
 using Unity.Services.LevelPlay;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-// Connects Unity LevelPlay to the game: rewarded ads for the free coins popup, a
+// Connects Unity LevelPlay to the game: rewarded ads for the main menu timeline, a
 // banner at the bottom of the screen and skippable ads between levels. With the
 // editor set to another platform none of this runs.
 public class LevelPlayAds : MonoBehaviour, IRewardedAdNetwork, IInterstitialAdNetwork
@@ -56,43 +55,30 @@ public class LevelPlayAds : MonoBehaviour, IRewardedAdNetwork, IInterstitialAdNe
 
         LevelPlay.OnInitSuccess += OnInitSuccess;
         LevelPlay.OnInitFailed += OnInitFailed;
-        AdConsent.Changed += PassOnConsent;
-        StartCoroutine(AskThenInit());
+        ProtectChildren();
+        Init();
     }
 
     private void OnDestroy()
     {
         LevelPlay.OnInitSuccess -= OnInitSuccess;
         LevelPlay.OnInitFailed -= OnInitFailed;
-        AdConsent.Changed -= PassOnConsent;
         m_rewarded?.Dispose();
         m_interstitial?.Dispose();
         m_banner?.Dispose();
     }
 
-    // LevelPlay must not start before a player in Europe has chosen
-    private IEnumerator AskThenInit()
+    // Children play this game, so every player is treated as a child: no personalised
+    // ads, no advertising ID, and only ad services Google accepts for children.
+    // Must run before LevelPlay starts. ChildSafeBuild removes the matching permissions.
+    private static void ProtectChildren()
     {
-        yield return new WaitUntil(() => SaveSystem.CurrentSave != null);
-
-        if (AdConsent.IsRequired)
-        {
-            if (AdConsent.Choice == AdChoice.NotAsked)
-            {
-                yield return new WaitUntil(() => SceneManager.GetActiveScene().name == "MainMenu");
-                ConsentPopup.Show();
-                yield return new WaitUntil(() => AdConsent.Choice != AdChoice.NotAsked);
-            }
-
-            PassOnConsent();
-        }
-
-        Init();
-    }
-
-    private void PassOnConsent()
-    {
-        LevelPlayPrivacySettings.SetGDPRConsent(AdConsent.Choice == AdChoice.Accepted);
+        LevelPlayPrivacySettings.SetCOPPA(true);
+        LevelPlayPrivacySettings.SetGDPRConsent(false);
+        LevelPlayPrivacySettings.SetCCPA(true);
+        LevelPlay.SetMetaData("is_child_directed", "true");
+        LevelPlay.SetMetaData("is_deviceid_optout", "true");
+        LevelPlay.SetMetaData("Google_Family_Self_Certified_SDKS", "true");
     }
 
     private void Init()

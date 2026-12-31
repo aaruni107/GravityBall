@@ -5,9 +5,10 @@ using UnityEngine.UI;
 // able to reach it from inside the game.
 public class PrivacyPolicyButton : MonoBehaviour
 {
+    private const string Url = "https://aaruni107.github.io/GravityBall/privacy-policy.html";
+
     private void Awake()
     {
-        GetComponent<Button>().onClick.AddListener(() => Application.OpenURL(ConsentPopup.PrivacyPolicyUrl));
-        gameObject.SetActive(ConsentPopup.PrivacyPolicyUrl != "");
+        GetComponent<Button>().onClick.AddListener(() => Application.OpenURL(Url));
     }
 }
