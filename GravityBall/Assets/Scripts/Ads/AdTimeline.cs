@@ -2,7 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Main menu timeline: one coin per ad watched today, with a bigger prize at the end
+// Main menu timeline: one coin per ad watched today, with a bigger prize at the end.
+// Stays hidden until the first reward ad has loaded, so players never see an offer
+// they can't use.
 public class AdTimeline : MonoBehaviour
 {
     private const float SecondsBetweenChecks = 0.5f;
@@ -20,6 +22,10 @@ public class AdTimeline : MonoBehaviour
     [Header("Lines between the coins")]
     [SerializeField] private Image[] m_lines;
 
+    // Once an ad has loaded the timeline stays, even while the next one loads
+    private static bool s_adHasLoaded;
+
+    private CanvasGroup m_group;
     private bool m_watching;
     private int m_watched;
     private float m_nextCheck;
@@ -27,6 +33,8 @@ public class AdTimeline : MonoBehaviour
     private void Awake()
     {
         m_watchButton.onClick.AddListener(WatchAd);
+        // Hidden through its transparency, because an inactive object could not notice the ad
+        m_group = gameObject.AddComponent<CanvasGroup>();
     }
 
     private void OnEnable()
@@ -73,6 +81,8 @@ public class AdTimeline : MonoBehaviour
         m_nextCheck = Time.unscaledTime + SecondsBetweenChecks;
         m_watched = Mathf.Min(SaveSystem.CurrentSave.AdsWatchedToday, SaveData.DailyAdGoal);
         bool done = m_watched == SaveData.DailyAdGoal;
+        s_adHasLoaded |= RewardedAds.IsReady;
+        SetVisible(s_adHasLoaded || m_watched > 0);
 
         for (int i = 0; i < m_coins.Length; i++)
         {
@@ -93,5 +103,19 @@ public class AdTimeline : MonoBehaviour
             : $"Watch {SaveData.DailyAdGoal} ads today, get {SaveData.DailyAdCoins} coins";
         m_watchText.text = done ? "Done" : m_watching ? "Playing" : RewardedAds.IsReady ? "Watch" : "No ad yet";
         m_watchButton.interactable = !done && !m_watching && RewardedAds.IsReady;
+    }
+
+    private void SetVisible(bool visible)
+    {
+        m_group.alpha = visible ? 1f : 0f;
+        m_group.interactable = visible;
+        m_group.blocksRaycasts = visible;
+    }
+
+    // Play mode can start again without resetting this
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ForgetAd()
+    {
+        s_adHasLoaded = false;
     }
 }
